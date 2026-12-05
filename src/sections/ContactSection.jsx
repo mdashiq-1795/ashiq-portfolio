@@ -1,15 +1,9 @@
-<<<<<<< HEAD
-import { ArrowDownRight, MessageCircle, Phone } from "lucide-react";
-import { siInstagram } from "simple-icons";
-import Reveal from "../components/Reveal.jsx";
-import {
-=======
+
 import { ArrowDownRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { siInstagram } from "simple-icons";
 import Reveal from "../components/Reveal.jsx";
 import {
   contactEmail,
->>>>>>> 28122c2 (Initial Ashiq portfolio)
   contactInstagram,
   contactPhone,
   contactWhatsApp,
@@ -103,14 +97,13 @@ export default function ContactSection() {
                 />
               )}
               <InstagramContact />
-<<<<<<< HEAD
-=======
-              <ContactDetail
-                icon={Mail}
-                label="EMAIL"
-                value={contactEmail}
-              />
->>>>>>> 28122c2 (Initial Ashiq portfolio)
+              {contactEmail && (
+                <ContactDetail
+                  icon={Mail}
+                  label="EMAIL"
+                  value={contactEmail}
+                />
+              )}
               {contactWhatsApp ? (
                 <ContactDetail
                   external
