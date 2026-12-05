@@ -9242,11 +9242,18 @@ body {
     gap: 24px;
   }
 
+  .project-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-category-card {
     grid-column: span 1;
   }
 
-  .project-category-card:first-child,
+  .project-category-card:first-child {
+    grid-column: span 1;
+  }
+
   .project-category-card:last-child {
     grid-column: span 2;
   }
@@ -9374,6 +9381,22 @@ body {
 
   .ng-hero__identity-name {
     font-size: clamp(46px, 13vw, 64px);
+  }
+}
+
+@media (max-width: 400px) {
+  .project-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-category-card,
+  .project-category-card:first-child,
+  .project-category-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .project-category-card__visual {
+    aspect-ratio: 1.55;
   }
 }
 

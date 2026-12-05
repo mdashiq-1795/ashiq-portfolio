@@ -54,15 +54,15 @@ function createPdfProjects(categoryId, categoryName, folder, filenames) {
 }
 
 const projectCategoryDefinitions = [
-  { id: "automobiles", name: "Automobiles", folder: "Automobiles", type: "image" },
-  { id: "branding", name: "Branding", folder: "Branding", type: "pdf" },
-  { id: "brochure", name: "Brochure", folder: "Brochure", type: "pdf" },
-  { id: "hoardings", name: "Hoardings", folder: "Hoardings", type: "image" },
-  { id: "jwellery", name: "Jwellery", folder: "Jwellery", type: "image" },
   { id: "logos", name: "Logos", folder: "Logos", type: "image" },
+  { id: "branding", name: "Branding", folder: "Branding", type: "pdf" },
   { id: "realestate", name: "Realestate", folder: "Realestate", type: "image" },
+  { id: "jwellery", name: "Gold", folder: "Jwellery", type: "image" },
+  { id: "automobiles", name: "Automobile", folder: "Automobiles", type: "image" },
   { id: "resort", name: "Resort", folder: "Haydays resort", type: "image" },
-  { id: "special-day-poster", name: "Special day poster", folder: "Special day poster", type: "image" },
+  { id: "brochure", name: "Brochure", folder: "Brochure", type: "pdf" },
+  { id: "hoardings", name: "Hoarding", folder: "Hoardings", type: "image" },
+  { id: "special-day-poster", name: "Special Day Posters", folder: "Special day poster", type: "image" },
 ];
 
 const imageExtensions = new Set([
