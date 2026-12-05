@@ -33,9 +33,10 @@ export function resolveWhatsAppHref(value) {
   const input = typeof value === "string" ? value.trim().replace(/[\s().-]/g, "") : "";
   if (!input) return { href: null, error: null };
 
-  if (!/^\+[1-9]\d{6,14}$/.test(input)) {
+  const match = input.match(/^\+?([1-9]\d{6,14})$/);
+  if (!match) {
     return { href: null, error: "Use an international-format WhatsApp number in portfolio.js." };
   }
 
-  return { href: `https://wa.me/${input.slice(1)}`, error: null };
+  return { href: `https://wa.me/${match[1]}`, error: null };
 }

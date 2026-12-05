@@ -109,7 +109,7 @@ export default function ContactSection() {
                   external
                   icon={MessageCircle}
                   label="WHATSAPP"
-                  value={contactWhatsApp}
+                  value="+91 90489 31795"
                   href={whatsappLink.href}
                   error={whatsappLink.error}
                 />
