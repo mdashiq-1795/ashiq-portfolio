@@ -240,7 +240,7 @@ export const designSkills = [
 
 export const contactPhone = "+91 90489 31795";
 export const contactEmail = "ashiqashimd@gmail.com";
-export const contactWhatsApp = "https://wa.me/919048931795";
+export const contactWhatsApp = "919048931795";
 export const contactInstagram = {
   href: "https://www.instagram.com/ashiq_c_muhammed?gwpx=NzR0Y3Q4ZHFhb3Mw&utm_source=qr",
   handle: "@ashiq_c_muhammed",
