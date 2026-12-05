@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="red" x1="120" y1="100" x2="760" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e61836"/>
+      <stop offset="1" stop-color="#720d1c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(500 560 -480 430 470 390)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e61836" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#e61836" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="#0b0a0c" d="M0 0h900v1100H0z"/>
+  <path fill="url(#glow)" d="M0 0h900v1100H0z"/>
+  <path stroke="#f4f1ef" stroke-opacity=".18" d="M54 82h792v936H54z"/>
+  <path fill="url(#red)" fill-opacity=".72" d="M450 174c-119 0-199 96-199 226 0 87 37 159 97 198-128 45-209 151-209 315v105h622V913c0-164-81-270-209-315 60-39 97-111 97-198 0-130-80-226-199-226Z"/>
+  <path stroke="#f4f1ef" stroke-opacity=".56" stroke-width="2" d="M450 174c-119 0-199 96-199 226 0 87 37 159 97 198-128 45-209 151-209 315v105h622V913c0-164-81-270-209-315 60-39 97-111 97-198 0-130-80-226-199-226Z"/>
+  <path stroke="#f4f1ef" stroke-opacity=".38" d="M80 910h192m356 0h192"/>
+  <text x="450" y="982" fill="#f4f1ef" font-family="Arial,sans-serif" font-size="20" letter-spacing="4" text-anchor="middle">PORTRAIT PLACEHOLDER</text>
+</svg>

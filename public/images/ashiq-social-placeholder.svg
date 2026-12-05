@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="red" x1="738" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e61836"/>
+      <stop offset="1" stop-color="#710d1c"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" stroke="#f4f1ef" stroke-opacity=".1"/>
+    </pattern>
+  </defs>
+  <path fill="#0b0a0c" d="M0 0h1200v630H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#red)" d="M850 0h350v630H555L850 0Z"/>
+  <path stroke="#f4f1ef" stroke-opacity=".26" d="M48 48h1104v534H48z"/>
+  <path stroke="#e61836" stroke-width="5" d="M90 424h108"/>
+  <text x="90" y="338" fill="#f4f1ef" font-family="Arial,sans-serif" font-size="118" letter-spacing="3">ASHIQ</text>
+  <text x="98" y="470" fill="#f4f1ef" font-family="Arial,sans-serif" font-size="25" letter-spacing="7">GRAPHIC DESIGNER</text>
+  <text x="98" y="526" fill="#f4f1ef" fill-opacity=".58" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">PORTFOLIO PLACEHOLDER</text>
+</svg>

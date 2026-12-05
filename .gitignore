@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+
+.env
+.env.*
+!.env.example
+
+.secrets/
+*.pem
+*.key
+
+# Local reference material and unapproved media are not part of the site or repository.
+/references/
+/unpublished-assets/
+
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.log
