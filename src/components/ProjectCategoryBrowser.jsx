@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 import {
   AnimatePresence,
@@ -9,8 +9,15 @@ import {
 } from "framer-motion";
 import { getProjectGalleryImages } from "../data/portfolio.js";
 import MediaImage from "./MediaImage.jsx";
+import { PdfThumbnail } from "./PdfPreview.jsx";
 
-function GalleryImage({ src, alt, className, loading }) {
+const GalleryImage = memo(function GalleryImage({
+  src,
+  srcSet,
+  alt,
+  className,
+  loading,
+}) {
   const [loadedSource, setLoadedSource] = useState(null);
 
   return (
@@ -20,6 +27,8 @@ function GalleryImage({ src, alt, className, loading }) {
         alt={alt}
         className={className}
         loading={loading}
+        srcSet={srcSet}
+        sizes="(max-width: 430px) calc(100vw - 44px), (max-width: 700px) calc(50vw - 32px), (max-width: 900px) 50vw, 33vw"
         decoding="async"
         onLoad={() => setLoadedSource(src)}
       />
@@ -31,7 +40,7 @@ function GalleryImage({ src, alt, className, loading }) {
       )}
     </>
   );
-}
+});
 
 function PdfCover({ title, className }) {
   return (
@@ -113,6 +122,8 @@ function CategorySelection({
                 ) : (
                   <MediaImage
                     src={category.coverImage}
+                    srcSet={category.coverSrcSet}
+                    sizes="(max-width: 700px) 100vw, 33vw"
                     alt={category.coverAlt}
                     className="project-category-card__image"
                     loading="lazy"
@@ -139,24 +150,22 @@ function CategorySelection({
   );
 }
 
-function ImageProjectCard({ project, onOpen, reduceMotion }) {
+const ImageProjectCard = memo(function ImageProjectCard({ project, onOpen }) {
   return (
-    <motion.button
+    <button
       className="project-gallery-card"
       key={project.id}
       type="button"
       aria-label={`Open project preview: ${project.title}`}
       onClick={() => onOpen(project)}
-      whileHover={reduceMotion ? undefined : { y: -5 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.995 }}
-      layout
     >
       <span
         className="project-gallery-card__media"
         style={project.aspectRatio ? { aspectRatio: project.aspectRatio } : undefined}
       >
         <GalleryImage
-          src={project.image}
+          src={project.previewImage || project.image}
+          srcSet={project.previewSrcSet}
           alt={project.imageAlt || `${project.title} artwork`}
           className="project-gallery-card__image"
           loading="lazy"
@@ -178,36 +187,30 @@ function ImageProjectCard({ project, onOpen, reduceMotion }) {
           <span className="project-gallery-card__description">{project.description}</span>
         )}
       </span>
-    </motion.button>
+    </button>
   );
-}
+});
 
-function BrochureProjectCard({ project, onOpen, reduceMotion }) {
+const BrochureProjectCard = memo(function BrochureProjectCard({ project, onOpen }) {
   return (
-    <motion.button
+    <button
       className="project-gallery-card project-gallery-card--brochure"
       key={project.id}
       type="button"
       aria-label={`Open PDF preview: ${project.title}`}
       onClick={() => onOpen(project)}
-      whileHover={reduceMotion ? undefined : { y: -5 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.995 }}
-      layout
     >
       <span className="project-gallery-card__media project-gallery-card__media--brochure">
-        {project.coverImage ? (
-          <GalleryImage
-            src={project.coverImage}
-            alt={project.coverAlt}
-            className="project-gallery-card__image"
-            loading="lazy"
-          />
-        ) : (
+        <PdfThumbnail
+          src={project.coverImage}
+          srcSet={project.coverSrcSet}
+          title={project.documentTitle || project.title}
+        >
           <PdfCover
             title={project.documentTitle || project.title}
             className="project-gallery-card__pdf-cover"
           />
-        )}
+        </PdfThumbnail>
         <span className="project-gallery-card__file-type">
           <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
           PDF DOCUMENT
@@ -226,9 +229,9 @@ function BrochureProjectCard({ project, onOpen, reduceMotion }) {
           <span className="project-gallery-card__description">{project.description}</span>
         )}
       </span>
-    </motion.button>
+    </button>
   );
-}
+});
 
 function CategoryGallery({ category, onBack, onOpenProject, reduceMotion }) {
   const isPresent = useIsPresent();
@@ -282,6 +285,8 @@ function CategoryGallery({ category, onBack, onOpenProject, reduceMotion }) {
           ) : (
             <MediaImage
               src={category.coverImage}
+              srcSet={category.coverSrcSet}
+              sizes="(max-width: 700px) 100vw, 50vw"
               alt={category.coverAlt}
               className="project-category-gallery__cover-image"
               loading="eager"
@@ -307,7 +312,6 @@ function CategoryGallery({ category, onBack, onOpenProject, reduceMotion }) {
                   key={project.id}
                   project={project}
                   onOpen={onOpenProject}
-                  reduceMotion={reduceMotion}
                 />
               )
               : (
@@ -315,7 +319,6 @@ function CategoryGallery({ category, onBack, onOpenProject, reduceMotion }) {
                   key={project.id}
                   project={project}
                   onOpen={onOpenProject}
-                  reduceMotion={reduceMotion}
                 />
               )
           ))}

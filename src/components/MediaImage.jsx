@@ -6,6 +6,8 @@ export default function MediaImage({
   alt = "",
   fallbackAlt = "Media preview unavailable",
   className,
+  srcSet,
+  sizes,
   ...imageProps
 }) {
   const [failedSource, setFailedSource] = useState(null);
@@ -17,6 +19,8 @@ export default function MediaImage({
       {...imageProps}
       className={className}
       src={imageSource}
+      srcSet={useFallback ? undefined : srcSet}
+      sizes={sizes}
       alt={useFallback ? fallbackAlt : alt}
       data-fallback={useFallback ? "true" : "false"}
       onError={() => {

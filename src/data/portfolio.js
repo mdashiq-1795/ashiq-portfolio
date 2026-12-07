@@ -1,4 +1,4 @@
-import projectAssets from "virtual:ashiq-project-assets";
+import projectAssets, { imageDimensions } from "virtual:ashiq-project-assets";
 
 const heroPortrait = "/ashiq/Hero/ashiq-hero.png";
 const projectPlaceholder = "/images/graphic-design-placeholder.svg";
@@ -7,9 +7,39 @@ const assetPath = (folder, filename) => (
   `/ashiq/${encodeURIComponent(folder)}/${encodeURIComponent(filename)}`
 );
 
+const pdfPreviewPath = (folder, filename, width) => {
+  const basename = filename.replace(/\.pdf$/i, "");
+  return `/ashiq-preview-pdf/${encodeURIComponent(folder)}/${encodeURIComponent(`${basename}-${width}.jpg`)}`;
+};
+
+function getImagePreview(folder, filename) {
+  const dimensions = imageDimensions[`${folder}/${filename}`];
+  if (!dimensions) return {};
+
+  const basename = filename.replace(/\.[^.]+$/, "");
+  const previewPath = (width) => (
+    `/ashiq-preview/${encodeURIComponent(folder)}/${encodeURIComponent(`${basename}-${width}.jpg`)}`
+  );
+  const candidates = [480, 960]
+    .map((width) => ({
+      width: Math.min(width, dimensions.width),
+      src: previewPath(width),
+    }))
+    .filter((candidate, index, previews) => (
+      index === previews.findIndex((preview) => preview.width === candidate.width)
+    ));
+
+  return {
+    aspectRatio: `${dimensions.width} / ${dimensions.height}`,
+    previewImage: previewPath(960),
+    previewSrcSet: candidates.map(({ src, width }) => `${src} ${width}w`).join(", "),
+  };
+}
+
 function createImageProjects(categoryId, categoryName, folder, filenames) {
   return filenames.map((filename, index) => {
     const title = `${categoryName} Poster-${index + 1}`;
+    const imagePreview = getImagePreview(folder, filename);
 
     return {
       id: `${categoryId}-${String(index + 1).padStart(2, "0")}`,
@@ -20,6 +50,7 @@ function createImageProjects(categoryId, categoryName, folder, filenames) {
       category: categoryName,
       description: "",
       image: assetPath(folder, filename),
+      ...imagePreview,
       imageAlt: title,
       mediaType: "image",
       year: null,
@@ -35,6 +66,7 @@ function createPdfProjects(categoryId, categoryName, folder, filenames) {
   return filenames.map((filename, index) => {
     const title = `PDF-${index + 1}`;
     const documentTitle = filename.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
+    const previewWidths = [480, 960];
 
     return {
       id: `${categoryId}-${String(index + 1).padStart(2, "0")}`,
@@ -45,7 +77,10 @@ function createPdfProjects(categoryId, categoryName, folder, filenames) {
       category: categoryName,
       description: "",
       documentTitle,
-      coverImage: null,
+      coverImage: pdfPreviewPath(folder, filename, 960),
+      coverSrcSet: previewWidths
+        .map((width) => `${pdfPreviewPath(folder, filename, width)} ${width}w`)
+        .join(", "),
       coverAlt: `${documentTitle} PDF cover`,
       pdfPath: assetPath(folder, filename),
       year: null,
@@ -112,7 +147,8 @@ export const projectCategories = projectCategoryDefinitions.map((category) => {
     id: category.id,
     name: category.name,
     projects,
-    coverImage: category.type === "image" ? cover.image : null,
+    coverImage: category.type === "image" ? cover.previewImage || cover.image : null,
+    coverSrcSet: category.type === "image" ? cover.previewSrcSet : null,
     coverAlt: category.type === "image" ? cover.imageAlt : cover.coverAlt,
     coverPdfPath: category.type === "pdf" ? cover.pdfPath : null,
     coverTitle: category.type === "pdf" ? cover.documentTitle : null,

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight, FileText, X } from "lucide-react";
 import {
   AnimatePresence,
@@ -7,11 +7,12 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import MediaImage from "./MediaImage.jsx";
+import { PdfDocumentViewer } from "./PdfPreview.jsx";
 
 function getFocusableElements(dialog) {
   return Array.from(
     dialog.querySelectorAll(
-      'a[href], button:not([disabled]), iframe[title], [tabindex]:not([tabindex="-1"])',
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
     ),
   ).filter((element) => element.getAttribute("aria-hidden") !== "true");
 }
@@ -19,7 +20,6 @@ function getFocusableElements(dialog) {
 function BrochureDialog({ project, onClose }) {
   const closeButtonRef = useRef(null);
   const dialogRef = useRef(null);
-  const [pdfLoaded, setPdfLoaded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const reduceMotion = Boolean(shouldReduceMotion);
   const isPresent = useIsPresent();
@@ -70,13 +70,7 @@ function BrochureDialog({ project, onClose }) {
     };
   }, [onClose, project]);
 
-  useEffect(() => {
-    setPdfLoaded(false);
-  }, [project?.id]);
-
-  const viewerSource = pdfPath
-    ? `${pdfPath}#toolbar=1&navpanes=1&view=FitH`
-    : "";
+  const documentTitle = project.documentTitle || project.title;
 
   return (
     <motion.div
@@ -124,7 +118,7 @@ function BrochureDialog({ project, onClose }) {
             <div className="brochure-viewer__content">
               <div className="brochure-viewer__details">
                 <span>{project.category}</span>
-                <h2 id="brochure-viewer-title">{project.title}</h2>
+                <h2 id="brochure-viewer-title">{documentTitle}</h2>
                 {project.description && <p>{project.description}</p>}
                 {project.isPlaceholder && (
                   <p className="brochure-viewer__notice">
@@ -162,20 +156,7 @@ function BrochureDialog({ project, onClose }) {
 
               <div className="brochure-viewer__document">
                 {pdfPath ? (
-                  <>
-                    {!pdfLoaded && (
-                      <div className="brochure-viewer__loading" role="status">
-                        <span className="brochure-viewer__spinner" aria-hidden="true" />
-                        LOADING PDF
-                      </div>
-                    )}
-                    <iframe
-                      className="brochure-viewer__iframe"
-                      src={viewerSource}
-                      title={`${project.title} PDF document`}
-                      onLoad={() => setPdfLoaded(true)}
-                    />
-                  </>
+                  <PdfDocumentViewer src={pdfPath} title={documentTitle} />
                 ) : (
                   <div className="brochure-viewer__missing">
                     <MediaImage

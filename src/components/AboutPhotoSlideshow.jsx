@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useInView } from "framer-motion";
 
 const photos = [
   "/ashiq/Hero/About/ashiq-01.jpg",
@@ -15,13 +16,15 @@ const photos = [
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 export default function AboutPhotoSlideshow() {
+  const slideshowRef = useRef(null);
+  const isInView = useInView(slideshowRef, { amount: 0.1 });
   const [activeIndex, setActiveIndex] = useState(0);
   const [pointerInside, setPointerInside] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(
     () => window.matchMedia(reducedMotionQuery).matches,
   );
-  const isPaused = pointerInside || focusWithin;
+  const isPaused = pointerInside || focusWithin || !isInView;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(reducedMotionQuery);
@@ -57,6 +60,7 @@ export default function AboutPhotoSlideshow() {
     <div
       className="about-photo-slideshow"
       role="region"
+      ref={slideshowRef}
       aria-label="Photographs of Muhammed Ashiq"
       aria-roledescription="carousel"
       onPointerEnter={() => setPointerInside(true)}
@@ -75,6 +79,7 @@ export default function AboutPhotoSlideshow() {
               className={`about-photo-slideshow__image${isActive ? " is-active" : ""}`}
               decoding="async"
               key={photo}
+              loading="lazy"
               src={photo}
             />
           );
