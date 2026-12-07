@@ -7385,17 +7385,55 @@ body {
   filter: saturate(1.12);
 }
 
-.project-category-card__pdf-preview,
-.project-category-gallery__pdf-preview,
-.project-gallery-card__pdf-preview {
+.project-pdf-cover {
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #f4f1ef;
-  pointer-events: none;
+  z-index: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(8px, 1.5vw, 14px);
+  overflow: hidden;
+  padding: clamp(14px, 2.2vw, 28px);
+  color: var(--ashiq-white);
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(230, 24, 54, 0.2), transparent 44%),
+    linear-gradient(145deg, #211318, #100e11 68%);
+  text-align: center;
+}
+
+.project-pdf-cover__icon {
+  display: grid;
+  width: clamp(42px, 5vw, 60px);
+  aspect-ratio: 0.78;
+  place-items: center;
+  border: 1px solid rgba(244, 241, 239, 0.45);
+  border-radius: 4px;
+  color: #ff5269;
+  background: linear-gradient(145deg, rgba(244, 241, 239, 0.12), rgba(244, 241, 239, 0.02));
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+}
+
+.project-pdf-cover__title {
+  z-index: 2;
+  display: -webkit-box;
+  max-width: min(100%, 34ch);
+  overflow: hidden;
+  color: var(--ashiq-white);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 2vw, 23px);
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.project-pdf-cover__caption {
+  color: rgba(244, 241, 239, 0.66);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
 }
 
 .project-category-card__pdf-label,
@@ -9397,6 +9435,43 @@ body {
 
   .project-category-card__visual {
     aspect-ratio: 1.55;
+  }
+}
+
+@media (max-width: 700px) {
+  .project-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .project-category-card,
+  .project-category-card:first-child,
+  .project-category-card:last-child {
+    grid-column: span 1;
+  }
+
+  .project-category-card__visual {
+    aspect-ratio: 1.4;
+  }
+
+  .project-category-card__copy {
+    min-height: 64px;
+    align-content: center;
+    padding: 9px;
+  }
+
+  .project-category-card__title {
+    font-size: clamp(16px, 4.7vw, 21px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .project-category-card__open {
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
   }
 }
 

@@ -33,18 +33,15 @@ function GalleryImage({ src, alt, className, loading }) {
   );
 }
 
-function PdfPagePreview({ src, title, className }) {
-  if (!src) return null;
-
+function PdfCover({ title, className }) {
   return (
-    <iframe
-      className={className}
-      src={`${src}#page=1&toolbar=0&navpanes=0&view=FitH`}
-      title={`${title} first-page PDF preview`}
-      loading="lazy"
-      tabIndex={-1}
-      aria-hidden="true"
-    />
+    <span className={`project-pdf-cover ${className}`}>
+      <span className="project-pdf-cover__icon" aria-hidden="true">
+        <FileText size={31} strokeWidth={1.4} />
+      </span>
+      <strong className="project-pdf-cover__title">{title || "PDF collection"}</strong>
+      <span className="project-pdf-cover__caption">PDF DOCUMENT</span>
+    </span>
   );
 }
 
@@ -104,10 +101,9 @@ function CategorySelection({
               >
                 {category.coverPdfPath ? (
                   <>
-                    <PdfPagePreview
-                      src={category.coverPdfPath}
-                      title={category.name}
-                      className="project-category-card__pdf-preview"
+                    <PdfCover
+                      title={category.coverTitle}
+                      className="project-category-card__pdf-cover"
                     />
                     <span className="project-category-card__pdf-label">
                       <FileText size={13} aria-hidden="true" />
@@ -207,10 +203,9 @@ function BrochureProjectCard({ project, onOpen, reduceMotion }) {
             loading="lazy"
           />
         ) : (
-          <PdfPagePreview
-            src={project.pdfPath}
-            title={project.title}
-            className="project-gallery-card__pdf-preview"
+          <PdfCover
+            title={project.documentTitle || project.title}
+            className="project-gallery-card__pdf-cover"
           />
         )}
         <span className="project-gallery-card__file-type">
@@ -275,10 +270,9 @@ function CategoryGallery({ category, onBack, onOpenProject, reduceMotion }) {
         >
           {category.coverPdfPath ? (
             <>
-              <PdfPagePreview
-                src={category.coverPdfPath}
-                title={category.name}
-                className="project-category-gallery__pdf-preview"
+              <PdfCover
+                title={category.coverTitle}
+                className="project-category-gallery__pdf-cover"
               />
               <span className="project-category-gallery__file-type">
                 <FileText size={14} aria-hidden="true" />

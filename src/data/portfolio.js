@@ -34,6 +34,7 @@ function createImageProjects(categoryId, categoryName, folder, filenames) {
 function createPdfProjects(categoryId, categoryName, folder, filenames) {
   return filenames.map((filename, index) => {
     const title = `PDF-${index + 1}`;
+    const documentTitle = filename.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
 
     return {
       id: `${categoryId}-${String(index + 1).padStart(2, "0")}`,
@@ -43,8 +44,9 @@ function createPdfProjects(categoryId, categoryName, folder, filenames) {
       title,
       category: categoryName,
       description: "",
+      documentTitle,
       coverImage: null,
-      coverAlt: `${title} PDF first-page preview`,
+      coverAlt: `${documentTitle} PDF cover`,
       pdfPath: assetPath(folder, filename),
       year: null,
       externalLink: null,
@@ -113,6 +115,7 @@ export const projectCategories = projectCategoryDefinitions.map((category) => {
     coverImage: category.type === "image" ? cover.image : null,
     coverAlt: category.type === "image" ? cover.imageAlt : cover.coverAlt,
     coverPdfPath: category.type === "pdf" ? cover.pdfPath : null,
+    coverTitle: category.type === "pdf" ? cover.documentTitle : null,
   };
 });
 
